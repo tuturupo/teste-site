@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillUp Brasil — ODS 4.4 | Habilidades para o Futuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #e85d04;
+    --accent2: #2d6a4f;
+    --gold: #f4a261;
+    --sky: #90e0ef;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --border: #d4cfc4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: var(--ink);
+    border-bottom: 3px solid var(--accent);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    color: var(--paper); letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--cream); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: #fff !important;
+    padding: .45rem 1.2rem; border-radius: 4px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 6rem 3rem 3rem;
+    gap: 3rem; align-items: center;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,93,4,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(232,93,4,.15); border: 1px solid rgba(232,93,4,.3);
+    color: var(--gold); padding: .35rem .9rem; border-radius: 999px;
+    font-size: .78rem; font-weight: 500; letter-spacing: .5px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: .6rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--paper); margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7; color: #a0a8b3;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: .85rem 2rem; border-radius: 6px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    border: none; cursor: pointer; transition: transform .15s, box-shadow .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,4,.4); }
+  .btn-outline {
+    background: transparent; color: var(--paper);
+    padding: .85rem 2rem; border-radius: 6px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    border: 2px solid rgba(255,255,255,.2); cursor: pointer;
+    transition: border-color .15s, color .15s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    animation: fadeUp .8s ease both .3s;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+
+  .stat-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: 1.5rem;
+    transition: background .2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,.1); }
+  .stat-card:first-child { grid-column: span 2; background: rgba(232,93,4,.12); border-color: rgba(232,93,4,.25); }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: .85rem; color: #a0a8b3; margin-top: .4rem; }
+
+  /* ── ODS SECTION ── */
+  .ods-section {
+    padding: 6rem 3rem; background: var(--cream);
+    border-top: 4px solid var(--accent2);
+  }
+  .section-label {
+    font-size: .75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--accent2); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; line-height: 1.15; margin-bottom: 1rem;
+  }
+  .ods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .ods-text p { font-size: 1.05rem; line-height: 1.8; color: #374151; margin-bottom: 1rem; }
+  .ods-highlight {
+    background: var(--ink); color: var(--paper);
+    padding: 2rem; border-radius: 12px; border-left: 5px solid var(--accent);
+  }
+  .ods-highlight h3 { font-family: 'Syne',sans-serif; font-size: 1.1rem; margin-bottom: .75rem; color: var(--gold); }
+  .ods-highlight p { font-size: .9rem; line-height: 1.7; color: #c0c8d8; }
+
+  .problem-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+  .problem-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .problem-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .problem-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .problem-card h4 { font-family: 'Syne',sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+  .problem-card p { font-size: .85rem; line-height: 1.6; color: var(--muted); }
+
+  /* ── TRILHAS ── */
+  .trilhas-section { padding: 6rem 3rem; }
+  .trilhas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .trilha-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .trilha-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+  .trilha-header { padding: 1.5rem; color: #fff; position: relative; overflow: hidden; }
+  .trilha-header::after {
+    content: attr(data-emoji);
+    position: absolute; right: 1rem; top: .5rem;
+    font-size: 3.5rem; opacity: .25; line-height: 1;
+  }
+  .trilha-level {
+    font-size: .7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; background: rgba(255,255,255,.2);
+    padding: .2rem .6rem; border-radius: 999px; display: inline-block; margin-bottom: .75rem;
+  }
+  .trilha-header h3 { font-family: 'Syne',sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .trilha-body { padding: 1.5rem; }
+  .trilha-body p { font-size: .88rem; line-height: 1.65; color: var(--muted); margin-bottom: 1rem; }
+  .trilha-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .meta-tag {
+    font-size: .75rem; font-weight: 500; background: var(--cream);
+    padding: .25rem .65rem; border-radius: 4px; color: var(--ink);
+  }
+  .trilha-btn {
+    display: block; text-align: center; padding: .75rem;
+    background: var(--ink); color: var(--paper);
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .9rem;
+    transition: background .2s;
+  }
+  .trilha-btn:hover { background: var(--accent); }
+  .progress-bar { height: 4px; background: var(--cream); border-radius: 999px; margin-bottom: .5rem; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; background: var(--accent2); }
+  .progress-label { font-size: .75rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    padding: 6rem 3rem;
+    background: var(--ink); color: var(--paper);
+  }
+  .quiz-section .section-label { color: var(--gold); }
+  .quiz-section .section-title { color: var(--paper); }
+  .quiz-wrapper {
+    max-width: 700px; margin: 3rem auto 0;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px; padding: 2.5rem;
+  }
+  .quiz-progress { display: flex; gap: .5rem; margin-bottom: 2rem; }
+  .quiz-dot {
+    flex: 1; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.15); transition: background .3s;
+  }
+  .quiz-dot.active { background: var(--accent); }
+  .quiz-dot.done { background: var(--accent2); }
+  .quiz-q { font-family: 'Syne',sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.4; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .quiz-opt {
+    background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.12);
+    color: var(--paper); padding: 1rem 1.25rem; border-radius: 8px;
+    font-size: .9rem; font-weight: 500; cursor: pointer; text-align: left;
+    transition: all .15s; display: flex; align-items: center; gap: .75rem;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(232,93,4,.1); }
+  .quiz-opt.correct { border-color: var(--accent2); background: rgba(45,106,79,.2); }
+  .quiz-opt.wrong { border-color: #ef4444; background: rgba(239,68,68,.15); }
+  .quiz-opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .quiz-feedback {
+    margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 8px;
+    font-size: .9rem; font-weight: 500; display: none;
+  }
+  .quiz-feedback.show { display: block; animation: fadeIn .3s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+  .quiz-feedback.correct { background: rgba(45,106,79,.2); border: 1px solid var(--accent2); color: #6ee7b7; }
+  .quiz-feedback.wrong { background: rgba(239,68,68,.12); border: 1px solid #ef4444; color: #fca5a5; }
+  .quiz-nav { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
+  .quiz-result {
+    text-align: center; display: none;
+    animation: fadeIn .5s;
+  }
+  .quiz-result.show { display: block; }
+  .result-score {
+    font-family: 'Syne',sans-serif; font-size: 5rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .result-label { font-size: 1.1rem; color: #a0a8b3; margin: .5rem 0 1.5rem; }
+  .result-msg { font-size: .95rem; line-height: 1.7; color: #c0c8d8; margin-bottom: 2rem; }
+
+  /* ── RECURSOS ── */
+  .recursos-section { padding: 6rem 3rem; background: var(--cream); }
+  .recursos-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 3rem; }
+  .recurso-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; text-decoration: none; color: var(--ink);
+    transition: all .2s; display: flex; flex-direction: column; gap: .75rem;
+  }
+  .recurso-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+  .recurso-icon { font-size: 2rem; }
+  .recurso-card h4 { font-family: 'Syne',sans-serif; font-size: .95rem; font-weight: 700; }
+  .recurso-card p { font-size: .82rem; line-height: 1.6; color: var(--muted); flex: 1; }
+  .recurso-link { font-size: .8rem; font-weight: 600; color: var(--accent); }
+
+  /* ── IMPACTO ── */
+  .impacto-section { padding: 6rem 3rem; }
+  .impacto-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .impacto-num {
+    font-family: 'Syne',sans-serif; font-size: 3.5rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .impacto-desc { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .4rem; }
+  .counter { display: inline-block; }
+
+  /* ── MAPA ── */
+  .mapa-section { padding: 6rem 3rem; background: var(--ink); color: var(--paper); }
+  .mapa-section .section-label { color: var(--gold); }
+  .mapa-section .section-title { color: var(--paper); }
+  .mapa-wrapper { margin-top: 3rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 2rem; }
+  .regiao-list { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
+  .regiao-item {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px; padding: 1.25rem; text-align: center; cursor: pointer;
+    transition: all .2s;
+  }
+  .regiao-item:hover, .regiao-item.active { border-color: var(--accent); background: rgba(232,93,4,.12); }
+  .regiao-name { font-family: 'Syne',sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+  .regiao-stat { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  .regiao-label { font-size: .72rem; color: #a0a8b3; margin-top: .2rem; }
+  .regiao-detail {
+    margin-top: 2rem; background: rgba(255,255,255,.04); border-radius: 12px; padding: 2rem;
+    display: none;
+  }
+  .regiao-detail.show { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; animation: fadeIn .3s; }
+  .detail-title { font-family: 'Syne',sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; color: var(--gold); }
+  .detail-list { list-style: none; }
+  .detail-list li { padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: .9rem; color: #c0c8d8; display: flex; justify-content: space-between; }
+  .detail-list li:last-child { border: none; }
+  .detail-badge { font-weight: 600; color: var(--accent); }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    padding: 8rem 3rem; text-align: center;
+    background: linear-gradient(135deg, var(--accent2) 0%, #1b4332 100%);
+    color: #fff;
+  }
+  .cta-section .section-title { color: #fff; font-size: clamp(2.5rem,4vw,4rem); }
+  .cta-section p { font-size: 1.15rem; color: rgba(255,255,255,.8); max-width: 600px; margin: 1rem auto 2.5rem; line-height: 1.7; }
+  .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--accent2); padding: 1rem 2.5rem; border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: transform .15s, box-shadow .15s; display: inline-block; border: none; cursor: pointer; }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: #a0a8b3;
+    padding: 3rem; text-align: center;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  footer p { font-size: .85rem; margin-bottom: .5rem; }
+  .footer-logo { font-family: 'Syne',sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--paper); margin-bottom: .75rem; }
+  .footer-logo span { color: var(--accent); }
+
+  /* ── MODALS / TOOLTIP ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 2rem;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--paper); border-radius: 16px; padding: 2.5rem;
+    max-width: 600px; width: 100%; position: relative;
+    transform: translateY(20px); transition: transform .25s;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .modal-overlay.open .modal-box { transform: none; }
+  .modal-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: var(--cream); border: none; width: 34px; height: 34px;
+    border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .modal-close:hover { background: var(--accent); color: #fff; }
+  .modal-title { font-family: 'Syne',sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 1rem; }
+  .modal-content p { font-size: .95rem; line-height: 1.75; color: #374151; margin-bottom: .85rem; }
+  .modal-content ul { padding-left: 1.25rem; margin-bottom: .85rem; }
+  .modal-content ul li { font-size: .9rem; line-height: 1.7; color: #374151; margin-bottom: .3rem; }
+  .modal-tag { display: inline-block; background: var(--ink); color: var(--paper); font-size: .75rem; font-weight: 600; padding: .25rem .7rem; border-radius: 4px; margin: .15rem; }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s, transform .7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+    .hero-visual { grid-template-columns: 1fr 1fr; }
+    .ods-grid { grid-template-columns: 1fr; }
+    .problem-cards { grid-template-columns: 1fr; }
+    .trilhas-grid { grid-template-columns: 1fr; }
+    .recursos-grid { grid-template-columns: 1fr 1fr; }
+    .impacto-grid { grid-template-columns: 1fr 1fr; }
+    .regiao-list { grid-template-columns: 1fr 1fr; }
+    .regiao-detail.show { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .ods-section, .trilhas-section, .quiz-section, .recursos-section, .impacto-section, .mapa-section, .cta-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Skill<span>Up</span> Brasil</div>
+  <ul class="nav-links">
+    <li><a href="#ods">O Problema</a></li>
+    <li><a href="#trilhas">Trilhas</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#recursos">Recursos</a></li>
+    <li><a href="#comece" class="nav-cta">Começar Agora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">ODS 4 — Meta 4.4 · Educação de Qualidade</div>
+    <h1 class="hero-title">
+      Habilidades que<br><em>transformam</em><br>vidas
+    </h1>
+    <p class="hero-sub">
+      Jovens e adultos com acesso a competências técnicas e profissionais têm mais chances de emprego digno, renda estável e empreendedorismo. Aqui, você dá o primeiro passo.
+    </p>
+    <div class="hero-actions">
+      <a href="#trilhas" class="btn-primary">Explorar trilhas</a>
+      <a href="#quiz" class="btn-outline">Testar conhecimento</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card" style="grid-column:span 2">
+      <div class="stat-num" id="hero-counter-1">773M</div>
+      <div class="stat-label">adultos ainda sem alfabetização funcional no mundo (UNESCO, 2022)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">57%</div>
+      <div class="stat-label">jovens no Brasil sem qualificação técnica formal</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2030</div>
+      <div class="stat-label">prazo para cumprir a meta 4.4 dos ODS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ODS 4.4 EXPLICAÇÃO -->
+<section class="ods-section" id="ods">
+  <div class="section-label">A Meta</div>
+  <h2 class="section-title reveal">O que é a ODS 4, Meta 4.4?</h2>
+
+  <div class="ods-grid reveal">
+    <div class="ods-text">
+      <p>A <strong>Meta 4.4 dos Objetivos de Desenvolvimento Sustentável</strong> da ONU propõe que, até 2030, seja aumentado substancialmente o número de jovens e adultos com habilidades relevantes — inclusive competências técnicas e profissionais — para emprego, trabalho decente e empreendedorismo.</p>
+      <p>No Brasil, isso significa ampliar o acesso a cursos técnicos, treinamentos digitais e programas de qualificação para populações em situação de vulnerabilidade, jovens do ensino médio, trabalhadores informais e mulheres chefes de família.</p>
+      <div class="ods-highlight">
+        <h3>📌 Por que isso importa?</h3>
+        <p>Sem qualificação, o cidadão fica preso em empregos de baixa remuneração, informalidade e desemprego estrutural. Com habilidades certas, é possível romper o ciclo de pobreza e construir autonomia econômica.</p>
+      </div>
+    </div>
+    <div>
+      <div class="problem-cards">
+        <div class="problem-card reveal">
+          <div class="problem-icon">📉</div>
+          <h4>Desemprego Jovem</h4>
+          <p>Taxa de 22% entre jovens de 15–24 anos no Brasil em 2023, mais que o dobro da média geral.</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">🏭</div>
+          <h4>Informalidade</h4>
+          <p>Mais de 38 milhões de trabalhadores sem carteira assinada, sem acesso a direitos e proteção social.</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">🔌</div>
+          <h4>Exclusão Digital</h4>
+          <p>29% dos brasileiros ainda sem acesso efetivo à internet de qualidade para aprendizagem online.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRILHAS DE APRENDIZAGEM -->
+<section class="trilhas-section" id="trilhas">
+  <div class="section-label">Trilhas de Aprendizagem</div>
+  <h2 class="section-title reveal">Escolha seu caminho</h2>
+  <p class="reveal" style="max-width:600px;color:var(--muted);font-size:1.05rem;margin-top:.5rem">Conteúdos gratuitos organizados por área profissional. Cada trilha inclui conceitos, vídeos e certificação ao final.</p>
+
+  <div class="trilhas-grid">
+    <div class="trilha-card reveal" onclick="openModal('digital')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#1e3a5f,#2563eb)" data-emoji="💻">
+        <div class="trilha-level">Iniciante → Avançado</div>
+        <h3>Tecnologia & Digital</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Programação, design, marketing digital, análise de dados e inteligência artificial para o mercado de trabalho atual.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 40h</span>
+          <span class="meta-tag">📚 12 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>65%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+
+    <div class="trilha-card reveal" onclick="openModal('saude')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#6b2737,#e11d48)" data-emoji="🏥">
+        <div class="trilha-level">Básico → Técnico</div>
+        <h3>Saúde & Cuidado</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Técnico de enfermagem, cuidador de idosos, higiene, primeiros socorros e gestão de unidades de saúde.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 60h</span>
+          <span class="meta-tag">📚 15 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%;background:#e11d48"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>40%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+
+    <div class="trilha-card reveal" onclick="openModal('negocios')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#065f46,#059669)" data-emoji="📊">
+        <div class="trilha-level">Básico → Avançado</div>
+        <h3>Negócios & Empreendedorismo</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Gestão financeira, abertura de MEI, marketing, vendas, liderança e construção de um negócio sustentável.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 35h</span>
+          <span class="meta-tag">📚 10 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:78%;background:#059669"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>78%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+
+    <div class="trilha-card reveal" onclick="openModal('construcao')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#78350f,#d97706)" data-emoji="🔨">
+        <div class="trilha-level">Prático</div>
+        <h3>Construção Civil</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Pedreiro, eletricista, encanador, pintor, marceneiro e segurança do trabalho para a construção civil.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 50h</span>
+          <span class="meta-tag">📚 8 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:52%;background:#d97706"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>52%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+
+    <div class="trilha-card reveal" onclick="openModal('agro')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#14532d,#16a34a)" data-emoji="🌱">
+        <div class="trilha-level">Rural & Urbano</div>
+        <h3>Agronegócio & Meio Ambiente</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Agricultura familiar, irrigação, agroecologia, manejo sustentável e cadeias produtivas do agro.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 45h</span>
+          <span class="meta-tag">📚 11 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:30%;background:#16a34a"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>30%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+
+    <div class="trilha-card reveal" onclick="openModal('criativo')">
+      <div class="trilha-header" style="background:linear-gradient(135deg,#581c87,#9333ea)" data-emoji="🎨">
+        <div class="trilha-level">Criativo</div>
+        <h3>Economia Criativa</h3>
+      </div>
+      <div class="trilha-body">
+        <p>Design gráfico, audiovisual, moda, artesanato, música e produção cultural como fonte de renda.</p>
+        <div class="trilha-meta">
+          <span class="meta-tag">⏱ 30h</span>
+          <span class="meta-tag">📚 9 módulos</span>
+          <span class="meta-tag">🆓 Grátis</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:44%;background:#9333ea"></div></div>
+        <div class="progress-label"><span>Progresso médio</span><span>44%</span></div>
+        <a href="#" class="trilha-btn" onclick="event.stopPropagation()">Ver trilha</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="section-label">Teste seu Conhecimento</div>
+  <h2 class="section-title reveal">Quiz: ODS 4.4 e Habilidades</h2>
+  <p class="reveal" style="color:#a0a8b3;font-size:1.05rem;margin-top:.5rem">Responda 5 perguntas e veja o quanto você já sabe sobre qualificação profissional e desenvolvimento sustentável.</p>
+
+  <div class="quiz-wrapper reveal">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div id="quiz-area"></div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="result-score" id="result-score">0/5</div>
+      <div class="result-label">Você concluiu o quiz!</div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="btn-primary" onclick="startQuiz()">Tentar novamente</button>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="recursos-section" id="recursos">
+  <div class="section-label">Recursos Gratuitos</div>
+  <h2 class="section-title reveal">Onde aprender agora</h2>
+  <div class="recursos-grid">
+    <a href="https://www.gov.br/mec" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">🎓</div>
+      <h4>PRONATEC</h4>
+      <p>Programa Nacional de Acesso ao Ensino Técnico — cursos técnicos gratuitos em centenas de cidades.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.senai.br" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">🔧</div>
+      <h4>SENAI EAD</h4>
+      <p>Cursos técnicos online em indústria, tecnologia e serviços. Certificação reconhecida pelo mercado.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.cursoemvideo.com" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">💻</div>
+      <h4>Curso em Vídeo</h4>
+      <p>Programação, web, banco de dados e TI em português, totalmente gratuito com certificação.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.sebrae.com.br" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">💼</div>
+      <h4>SEBRAE Cursos</h4>
+      <p>Empreendedorismo, gestão, finanças e MEI. Conteúdo gratuito para quem quer abrir ou melhorar o negócio.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.fundacaotelefonica.org.br" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">📱</div>
+      <h4>Vivo Digital</h4>
+      <p>Inclusão digital para jovens e adultos. Tecnologia como ferramenta de empregabilidade.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://digital.senar.org.br" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">🌱</div>
+      <h4>SENAR Digital</h4>
+      <p>Qualificação para trabalhadores rurais e do agronegócio em formato 100% online.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.gov.br/trabalho-e-emprego" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">🏛️</div>
+      <h4>SINE Online</h4>
+      <p>Sistema Nacional de Emprego — vagas de emprego, seguro desemprego e orientação profissional.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+    <a href="https://www.coursera.org/browse?languages=pt" target="_blank" class="recurso-card reveal">
+      <div class="recurso-icon">🌐</div>
+      <h4>Coursera (PT)</h4>
+      <p>Cursos de universidades globais em português. Muitos com bolsa gratuita para estudantes de baixa renda.</p>
+      <div class="recurso-link">Acessar →</div>
+    </a>
+  </div>
+</section>
+
+<!-- IMPACTO EM NÚMEROS -->
+<section class="impacto-section" id="impacto">
+  <div class="section-label">Impacto Esperado</div>
+  <h2 class="section-title reveal">Se a Meta 4.4 for cumprida...</h2>
+  <div class="impacto-grid">
+    <div class="reveal">
+      <div class="impacto-num"><span class="counter" data-target="300">0</span>M+</div>
+      <div class="impacto-desc">pessoas em todo mundo com novas habilidades técnicas e digitais até 2030</div>
+    </div>
+    <div class="reveal">
+      <div class="impacto-num"><span class="counter" data-target="45">0</span>%</div>
+      <div class="impacto-desc">redução esperada no desemprego jovem nos países que investirem em qualificação</div>
+    </div>
+    <div class="reveal">
+      <div class="impacto-num">R$<span class="counter" data-target="820">0</span>bi</div>
+      <div class="impacto-desc">de impacto no PIB brasileiro se 50% dos trabalhadores informais forem qualificados</div>
+    </div>
+    <div class="reveal">
+      <div class="impacto-num"><span class="counter" data-target="2">0</span>x</div>
+      <div class="impacto-desc">mais renda para trabalhadores com certificação técnica versus sem qualificação</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA REGIONAL -->
+<section class="mapa-section" id="mapa">
+  <div class="section-label">Panorama Regional</div>
+  <h2 class="section-title reveal">Desigualdade de qualificação no Brasil</h2>
+  <p class="reveal" style="color:#a0a8b3;font-size:1rem;margin-top:.5rem">Clique em uma região para ver os dados de qualificação profissional</p>
+  <div class="mapa-wrapper reveal">
+    <div class="regiao-list" id="regiao-list">
+      <div class="regiao-item" onclick="showRegiao('norte')">
+        <div class="regiao-name">Norte</div>
+        <div class="regiao-stat">28%</div>
+        <div class="regiao-label">com qualificação técnica</div>
+      </div>
+      <div class="regiao-item" onclick="showRegiao('nordeste')">
+        <div class="regiao-name">Nordeste</div>
+        <div class="regiao-stat">31%</div>
+        <div class="regiao-label">com qualificação técnica</div>
+      </div>
+      <div class="regiao-item" onclick="showRegiao('centroeste')">
+        <div class="regiao-name">Centro-Oeste</div>
+        <div class="regiao-stat">47%</div>
+        <div class="regiao-label">com qualificação técnica</div>
+      </div>
+      <div class="regiao-item" onclick="showRegiao('sudeste')">
+        <div class="regiao-name">Sudeste</div>
+        <div class="regiao-stat">58%</div>
+        <div class="regiao-label">com qualificação técnica</div>
+      </div>
+      <div class="regiao-item" onclick="showRegiao('sul')">
+        <div class="regiao-name">Sul</div>
+        <div class="regiao-stat">62%</div>
+        <div class="regiao-label">com qualificação técnica</div>
+      </div>
+    </div>
+
+    <div class="regiao-detail" id="regiao-detail"></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="comece">
+  <div class="section-label" style="color:rgba(255,255,255,.6)">Sua vez de agir</div>
+  <h2 class="section-title">Comece hoje. É grátis.</h2>
+  <p>Escolha uma trilha de aprendizado, complete os módulos e conquiste sua certificação. Cada passo que você dá contribui para cumprir a ODS 4.4 e transformar o Brasil.</p>
+  <div class="cta-group">
+    <a href="#trilhas" class="btn-white">Escolher minha trilha</a>
+    <a href="#quiz" class="btn-outline" style="border-color:rgba(255,255,255,.3);color:#fff">Fazer o quiz</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Skill<span>Up</span> Brasil</div>
+  <p>Plataforma educacional em apoio à <strong>ODS 4 — Meta 4.4</strong> da Agenda 2030 da ONU</p>
+  <p style="margin-top:.25rem;font-size:.8rem">Dados: UNESCO, IBGE, PNAD Contínua, OIT · Atualizado 2024</p>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+/* ──────────────── QUIZ DATA ──────────────── */
+const questions = [
+  {
+    q: "O que propõe a Meta 4.4 dos ODS da ONU?",
+    opts: [
+      "Eliminar o analfabetismo infantil até 2025",
+      "Aumentar o número de jovens/adultos com habilidades técnicas para emprego",
+      "Garantir ensino superior gratuito para todos",
+      "Universalizar o acesso à internet nas escolas"
+    ],
+    correct: 1,
+    exp: "A Meta 4.4 foca em ampliar as habilidades técnicas, profissionais e de empreendedorismo para jovens e adultos, visando o trabalho decente até 2030."
+  },
+  {
+    q: "Qual é a taxa aproximada de desemprego entre jovens de 15–24 anos no Brasil (2023)?",
+    opts: ["10%", "15%", "22%", "35%"],
+    correct: 2,
+    exp: "O desemprego jovem no Brasil é de cerca de 22%, mais que o dobro da média nacional da população adulta."
+  },
+  {
+    q: "Qual destes programas é voltado especificamente para qualificação técnica e profissional no Brasil?",
+    opts: ["ENEM", "PRONATEC", "FIES", "ProUni"],
+    correct: 1,
+    exp: "O PRONATEC (Programa Nacional de Acesso ao Ensino Técnico e Emprego) oferece cursos técnicos gratuitos, sendo diretamente ligado à Meta 4.4."
+  },
+  {
+    q: "Segundo estudos da OIT, um trabalhador com certificação técnica tem em média quantas vezes mais renda?",
+    opts: ["Mesma renda", "1,3x mais", "2x mais", "4x mais"],
+    correct: 2,
+    exp: "Trabalhadores com certificação técnica ganham em média 2x mais do que trabalhadores sem qualificação formal, conforme dados da Organização Internacional do Trabalho."
+  },
+  {
+    q: "Qual região do Brasil apresenta menor índice de qualificação técnica profissional?",
+    opts: ["Sul", "Sudeste", "Norte", "Centro-Oeste"],
+    correct: 2,
+    exp: "A região Norte tem apenas 28% de sua força de trabalho com qualificação técnica formal, a menor do país, refletindo desigualdades históricas de acesso à educação."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quiz-result').classList.remove('show');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = questions[current];
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = questions.map((_, i) => {
+    let cls = 'quiz-dot';
+    if (i < current) cls += ' done';
+    else if (i === current) cls += ' active';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const letters = ['A','B','C','D'];
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="quiz-q">${current+1}. ${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i) => `
+        <button class="quiz-opt" id="opt-${i}" onclick="answer(${i})">
+          <span class="quiz-opt-letter">${letters[i]}</span> ${o}
+        </button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <div class="quiz-nav">
+      <button class="btn-primary" id="next-btn" onclick="nextQ()" style="display:none">
+        ${current < questions.length-1 ? 'Próxima →' : 'Ver resultado'}
+      </button>
+    </div>
+  `;
+  answered = false;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const fb = document.getElementById('quiz-feedback');
+  document.querySelectorAll('.quiz-opt').forEach(b => b.style.pointerEvents = 'none');
+
+  if (idx === q.correct) {
+    score++;
+    document.getElementById(`opt-${idx}`).classList.add('correct');
+    fb.className = 'quiz-feedback show correct';
+    fb.innerHTML = `✅ Correto! ${q.exp}`;
+  } else {
+    document.getElementById(`opt-${idx}`).classList.add('wrong');
+    document.getElementById(`opt-${q.correct}`).classList.add('correct');
+    fb.className = 'quiz-feedback show wrong';
+    fb.innerHTML = `❌ Incorreto. ${q.exp}`;
+  }
+  document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function nextQ() {
+  current++;
+  if (current >= questions.length) {
+    document.getElementById('quiz-area').innerHTML = '';
+    document.getElementById('quiz-progress').innerHTML = questions.map(() => `<div class="quiz-dot done"></div>`).join('');
+    const r = document.getElementById('quiz-result');
+    r.classList.add('show');
+    document.getElementById('result-score').textContent = `${score}/${questions.length}`;
+    const msgs = [
+      "Continue aprendendo! Explore as trilhas para reforçar seu conhecimento sobre ODS 4.4.",
+      "Bom começo! Você já tem uma boa base sobre o tema. Continue explorando!",
+      "Muito bem! Você demonstra bom conhecimento sobre desenvolvimento sustentável e qualificação profissional.",
+      "Excelente! Você é um verdadeiro defensor da educação de qualidade para todos! 🌟"
+    ];
+    const mi = score <= 1 ? 0 : score <= 2 ? 1 : score <= 3 ? 2 : 3;
+    document.getElementById('result-msg').textContent = msgs[mi];
+  } else {
+    renderQuiz();
+  }
+}
+
+startQuiz();
+
+/* ──────────────── MODALS ──────────────── */
+const modalData = {
+  digital: {
+    title: "💻 Trilha: Tecnologia & Digital",
+    content: `
+      <p>Esta trilha prepara você para o mercado digital, um dos que mais crescem no Brasil e no mundo. Não é preciso ter experiência anterior.</p>
+      <p><strong>Módulos:</strong></p>
+      <ul>
+        <li>Introdução à computação e lógica de programação</li>
+        <li>HTML, CSS e JavaScript básico</li>
+        <li>Python para iniciantes</li>
+        <li>Banco de dados e SQL</li>
+        <li>Marketing digital e redes sociais</li>
+        <li>Design gráfico com Canva</li>
+        <li>Análise de dados com Excel e Google Sheets</li>
+        <li>Inteligência Artificial para o trabalho</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">Curso em Vídeo</span>
+      <span class="modal-tag">SENAI EAD</span>
+      <span class="modal-tag">Google Ateliê Digital</span>
+      <span class="modal-tag">Coursera</span>`
+  },
+  saude: {
+    title: "🏥 Trilha: Saúde & Cuidado",
+    content: `
+      <p>Área com alta demanda de empregabilidade, especialmente com o envelhecimento da população brasileira.</p>
+      <ul>
+        <li>Fundamentos de saúde e higiene</li>
+        <li>Primeiros socorros e RCP</li>
+        <li>Cuidador de idosos (regulamentado pela Lei 10.741)</li>
+        <li>Auxiliar de enfermagem — base teórica</li>
+        <li>Saúde mental e bem-estar</li>
+        <li>Gestão em unidades de saúde</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">SENAC</span>
+      <span class="modal-tag">PRONATEC</span>
+      <span class="modal-tag">UNA-SUS (Gov Federal)</span>`
+  },
+  negocios: {
+    title: "📊 Trilha: Negócios & Empreendedorismo",
+    content: `
+      <p>Para quem quer montar o próprio negócio, gerenciar um empreendimento familiar ou crescer profissionalmente na área administrativa.</p>
+      <ul>
+        <li>O que é MEI e como abrir o seu</li>
+        <li>Gestão financeira pessoal e empresarial</li>
+        <li>Técnicas de vendas e negociação</li>
+        <li>Marketing local e presença online</li>
+        <li>Planejamento de negócios (Plano de Negócios)</li>
+        <li>Liderança e gestão de equipes</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">SEBRAE</span>
+      <span class="modal-tag">FGV Online</span>
+      <span class="modal-tag">Endeavor</span>`
+  },
+  construcao: {
+    title: "🔨 Trilha: Construção Civil",
+    content: `
+      <p>Uma das áreas com maior absorção de mão de obra no Brasil. A qualificação técnica pode dobrar a remuneração de um trabalhador da construção.</p>
+      <ul>
+        <li>Alvenaria e técnicas de pedreiro</li>
+        <li>Instalações elétricas residenciais</li>
+        <li>Hidráulica e encanamento</li>
+        <li>Pintura e acabamentos</li>
+        <li>Marcenaria básica</li>
+        <li>NR 18 — Segurança do trabalho na construção</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">SENAI Presencial</span>
+      <span class="modal-tag">PRONATEC</span>
+      <span class="modal-tag">SESC</span>`
+  },
+  agro: {
+    title: "🌱 Trilha: Agronegócio & Meio Ambiente",
+    content: `
+      <p>O agronegócio representa 27% do PIB brasileiro. Qualificar trabalhadores rurais é essencial para sustentabilidade e produtividade.</p>
+      <ul>
+        <li>Agricultura familiar e orgânica</li>
+        <li>Sistemas de irrigação</li>
+        <li>Manejo sustentável do solo</li>
+        <li>Boas práticas agropecuárias (BPA)</li>
+        <li>Gestão de propriedade rural</li>
+        <li>Legislação ambiental básica</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">SENAR Digital</span>
+      <span class="modal-tag">EMBRAPA Treinamentos</span>
+      <span class="modal-tag">PRONAF</span>`
+  },
+  criativo: {
+    title: "🎨 Trilha: Economia Criativa",
+    content: `
+      <p>A economia criativa movimenta R$ 200 bilhões no Brasil. Artistas, artesãos e criadores podem transformar talento em sustento digno.</p>
+      <ul>
+        <li>Design gráfico com ferramentas gratuitas</li>
+        <li>Fotografia e edição de vídeo</li>
+        <li>Moda e artesanato para venda</li>
+        <li>Produção musical independente</li>
+        <li>Monetização de conteúdo digital</li>
+        <li>Formalização para MEI Artístico</li>
+      </ul>
+      <p><strong>Onde se qualifica:</strong></p>
+      <span class="modal-tag">FUNARTE</span>
+      <span class="modal-tag">Domestika</span>
+      <span class="modal-tag">SENAC</span>`
+  }
+};
+
+function openModal(key) {
+  const d = modalData[key];
+  document.getElementById('modal-inner').innerHTML = `
+    <h2 class="modal-title">${d.title}</h2>
+    <div class="modal-content">${d.content}</div>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="closeModal()">Fechar</button>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+/* ──────────────── REGIÃO ──────────────── */
+const regioes = {
+  norte: {
+    name: "Região Norte",
+    pct: "28%",
+    programas: [
+      ["PRONATEC Norte","4 centros ativos"],
+      ["SENAI AM/PA","32 cursos técnicos"],
+      ["Qualifica Amazônia","Programa estadual"],
+      ["Taxa de informalidade","67%"],
+      ["Desemprego jovem","29%"]
+    ],
+    desafios: "Dispersão geográfica, falta de conectividade e baixa densidade de centros de formação são os principais desafios para cumprir a Meta 4.4 na Amazônia."
+  },
+  nordeste: {
+    name: "Região Nordeste",
+    pct: "31%",
+    programas: [
+      ["PRONATEC NE","18 centros ativos"],
+      ["Qualifica NE (BID)","Programa em expansão"],
+      ["SENAI regional","80+ cursos"],
+      ["Taxa de informalidade","58%"],
+      ["Desemprego jovem","26%"]
+    ],
+    desafios: "Alta desigualdade interna, predominância da economia informal e déficit educacional histórico exigem ação intensiva na região."
+  },
+  centroeste: {
+    name: "Região Centro-Oeste",
+    pct: "47%",
+    programas: [
+      ["PRONATEC CO","8 centros"],
+      ["SENAR CO","Foco no agro"],
+      ["SENAI DF/GO/MT","45 cursos"],
+      ["Taxa de informalidade","38%"],
+      ["Desemprego jovem","19%"]
+    ],
+    desafios: "Região com mercado dinâmico, mas com demanda crescente por habilidades digitais e técnicas para o agronegócio moderno."
+  },
+  sudeste: {
+    name: "Região Sudeste",
+    pct: "58%",
+    programas: [
+      ["PRONATEC SE","35 centros ativos"],
+      ["SENAI SP/RJ/MG","200+ cursos"],
+      ["SEBRAE","Maior rede do país"],
+      ["Taxa de informalidade","32%"],
+      ["Desemprego jovem","18%"]
+    ],
+    desafios: "Apesar dos melhores índices, a desigualdade urbana e as periferias metropolitanas ainda concentram grande demanda por qualificação."
+  },
+  sul: {
+    name: "Região Sul",
+    pct: "62%",
+    programas: [
+      ["PRONATEC Sul","12 centros"],
+      ["SENAI RS/SC/PR","150+ cursos"],
+      ["IFSul/IFSC/IFPR","Redes federais robustas"],
+      ["Taxa de informalidade","28%"],
+      ["Desemprego jovem","15%"]
+    ],
+    desafios: "Região com melhores indicadores, mas ainda com lacunas em qualificação digital para indústria 4.0 e na inclusão de imigrantes."
+  }
+};
+
+function showRegiao(key) {
+  document.querySelectorAll('.regiao-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const r = regioes[key];
+  const detail = document.getElementById('regiao-detail');
+  detail.className = 'regiao-detail show';
+  detail.innerHTML = `
+    <div>
+      <div class="detail-title">${r.name} — ${r.pct} qualificados</div>
+      <ul class="detail-list">
+        ${r.programas.map(([k,v]) => `<li>${k} <span class="detail-badge">${v}</span></li>`).join('')}
+      </ul>
+    </div>
+    <div>
+      <div class="detail-title">Principais desafios</div>
+      <p style="font-size:.9rem;line-height:1.7;color:#c0c8d8">${r.desafios}</p>
+    </div>
+  `;
+}
+
+/* ──────────────── SCROLL REVEAL ──────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ──────────────── COUNTERS ──────────────── */
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current);
+        if (current >= target) clearInterval(timer);
+      }, 20);
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
